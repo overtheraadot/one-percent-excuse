@@ -26,6 +26,8 @@ def output_dir() -> Path:
 
 
 def main() -> None:
+    assert 1 <= len(LINE) <= 200, "LINE must be 1-200 chars"
+    assert "\n" not in LINE, "LINE must be a single line"
     out = output_dir()
     out.mkdir(parents=True, exist_ok=True)
     (out / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
